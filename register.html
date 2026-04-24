@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Digital Queue System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="container auth-container">
+        <div class="auth-wrapper">
+            <div class="auth-header" style="position: relative;">
+                <button id="themeToggle" class="theme-switch" style="position: absolute; right: 20px; top: 20px;">🌓</button>
+                <h1>Digital Queue</h1>
+                <h2>Join Us</h2>
+                <p>Create an account to start generating tokens</p>
+            </div>
+            
+            <main>
+                <div id="alertBox" class="alert"></div>
+
+                <form id="registerForm">
+                    <input type="hidden" name="action" value="register">
+                    
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required placeholder="John Doe">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="john@example.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password" name="password" required placeholder="••••••••">
+                            <button type="button" class="toggle-password" onclick="togglePasswordVisibility('password')">👁️</button>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block mt-1">
+                        Create Account
+                    </button>
+                </form>
+            </main>
+
+            <div class="auth-footer">
+                <p>Already have an account? <a href="index.html">Sign In</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const form = e.target;
+            const params = new URLSearchParams();
+            
+            params.append('action', 'register');
+            params.append('name', form.querySelector('#name').value.trim());
+            params.append('email', form.querySelector('#email').value.trim());
+            params.append('password', form.querySelector('#password').value);
+            
+            try {
+                const response = await fetch('php/auth.php', { 
+                    method: 'POST', 
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: params 
+                });
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    showAlert('Registration successful! Redirecting...', 'success');
+                    setTimeout(() => window.location.href = 'index.html', 2000);
+                } else {
+                    showAlert(data.message, 'error');
+                }
+            } catch (err) {
+                showAlert('Connection error. Please try again.', 'error');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Digital Queue System</title>
+    <meta name="description" content="Secure login to the Digital Queue Management System">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="container auth-container">
+        <div class="auth-wrapper">
+            <div class="auth-header" style="position: relative;">
+                <button id="themeToggle" class="theme-switch" style="position: absolute; right: 20px; top: 20px;">🌓</button>
+                <h1>Digital Queue</h1>
+                <h2>Welcome Back</h2>
+                <p>Login to manage your tokens or dashboard</p>
+            </div>
+            
+            <main>
+                <div id="alertBox" class="alert"></div>
+
+                <form id="loginForm">
+                    <input type="hidden" name="action" value="login">
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address or Username</label>
+                        <input type="text" id="email" name="email" required placeholder="Enter your credentials">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password" name="password" required placeholder="••••••••">
+                            <button type="button" class="toggle-password" onclick="togglePasswordVisibility('password')">👁️</button>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block mt-1">
+                        Sign In
+                    </button>
+                </form>
+            </main>
+
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="register.html">Create Account</a></p>
+                <p class="mt-1"><a href="admin-login.html" style="color: var(--accent);">Admin Portal</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Check if already logged in and redirect
+        checkSession().then(user => {
+            if(user) {
+                if(user.role === 'admin') window.location.href = 'admin-dashboard.html';
+                else window.location.href = 'user-dashboard.html';
+            }
+        });
+    </script>
+</body>
+</html>

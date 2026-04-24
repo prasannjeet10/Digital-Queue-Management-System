@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Digital Queue System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Digital Queue</h1>
+            <div class="header-actions">
+                <button id="themeToggle" class="theme-switch">🌓</button>
+                <div class="user-info">
+                    <span class="name" id="userName">User</span>
+                    <span class="role">Customer</span>
+                </div>
+                <button onclick="logout()" class="btn btn-outline btn-sm">Logout</button>
+            </div>
+        </header>
+        
+        <main>
+            <div id="alertBox" class="alert"></div>
+
+            <div class="dashboard-layout">
+                <!-- Left Column: Actions & History -->
+                <div class="dashboard-main">
+                    <section class="card">
+                        <h3 class="section-title">Generate New Token</h3>
+                        <form id="tokenForm">
+                            <div class="form-group">
+                                <label for="service_id">Select Service</label>
+                                <select id="service_id" name="service_id" required>
+                                    <option value="" disabled selected>Loading services...</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">
+                                Generate Token
+                            </button>
+                        </form>
+                    </section>
+
+                    <section class="card">
+                        <h3 class="section-title">Your Recent History</h3>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Token ID</th>
+                                        <th>Service</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="historyTable">
+                                    <tr>
+                                        <td colspan="4" class="text-center">No history available</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Right Column: Current Status -->
+                <div class="dashboard-sidebar">
+                    <section class="card" id="current-token-section">
+                        <h3 class="section-title">Current Status</h3>
+                        <div id="statusContent">
+                            <div class="empty-state">
+                                <i>🎫</i>
+                                <p>You don't have an active token.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="card">
+                        <h3 class="section-title">Queue Info</h3>
+                        <div class="stat-card mb-0">
+                            <div class="label">Currently Serving</div>
+                            <div class="value" id="globalServing">None</div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/user.js"></script>
+</body>
+</html>
